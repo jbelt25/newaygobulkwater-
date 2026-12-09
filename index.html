@@ -8,12 +8,21 @@
 <!--
   ============================================================
   BEFORE YOU PUBLISH — remaining optional items (search for "TODO"):
-  1. DONE — Form destination email is presale@dreamwatercompany.com.
-     The first submission triggers a one-click activation
-     email from FormSubmit — click it once and the form is live.
-  2. TODO-ADDRESS: Add the exact site address in the Location
+  1. DONE (Dec 8, 2026) — FormSubmit is activated for
+     presale.dreamwatercompany.com and a test submission from
+     this page landed in the presale inbox (not Spam).
+  2. DONE (this upgrade) — Form action uses FormSubmit's
+     random-string alias instead of the naked email address,
+     so the inbox address is not exposed to spam bots in the
+     page source. Submissions still deliver to
+     presale@dreamwatercompany.com.
+  3. DONE (this upgrade) — Buyers get an automatic
+     confirmation email (_autoresponse) and land on the
+     branded thanks.html page (_next) instead of FormSubmit's
+     generic thank-you page.
+  4. TODO-ADDRESS: Add the exact site address in the Location
      section if you want it public.
-  3. TODO-PHONE: Add a phone number in the Contact section
+  5. TODO-PHONE: Add a phone number in the Contact section
      if you want calls as well as form submissions.
   ============================================================
 -->
@@ -244,15 +253,20 @@
     <p class="lede">Non-binding. Takes about two minutes. We'll follow up to confirm your use and volume, answer questions, and prepare your purchase agreement. No payment is collected on this form.</p>
     <div class="formbox">
       <!-- Form destination: presale@dreamwatercompany.com via FormSubmit.
-           First submission sends a one-click activation email from FormSubmit. -->
-      <form action="https://formsubmit.co/presale@dreamwatercompany.com" method="POST">
+           Activated Dec 8, 2026. The action uses FormSubmit's random-string
+           alias (from the activation email) so the inbox address stays out
+           of the page source. reCAPTCHA stays ON: FormSubmit recommends it,
+           and _autoresponse does not work with reCAPTCHA disabled. -->
+      <form action="https://formsubmit.co/dc7c8127760088b017d45771d8f493ba" method="POST">
         <input type="hidden" name="_subject" value="New LOI — Newaygo Bulk Water Pre-Sale">
         <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://presale.dreamwatercompany.com/thanks.html">
+        <input type="hidden" name="_autoresponse" value="Thanks for submitting your Letter of Intent for the Newaygo Bulk Water pre-sale — we've received it, and a copy of your submission is below for your records. Your LOI is non-binding and no payment is due. Jamal Belt with Dream Water Company will follow up to confirm your use and volume, answer questions, and prepare a written purchase agreement before any payment is made. As a reminder: the pre-sale rate is a flat $15 per 1,000 gallons (minimum purchase $10,000, credits valid 3 years from opening), payments are held in attorney-held escrow and released only as the build reaches its milestones, and you receive a full refund if the station is not certified and operational by May 1, 2027. Questions in the meantime? Reply to this email, write to presale@dreamwatercompany.com, or call 313.608.4948. — Newaygo Bulk Water Company">
         <input type="text" name="_honey" style="display:none">
         <div class="grid">
           <div class="field"><label for="company">Company name *</label><input id="company" name="Company" required></div>
           <div class="field"><label for="contact">Your name *</label><input id="contact" name="Contact Name" required></div>
-          <div class="field"><label for="email">Email *</label><input id="email" type="email" name="Email" required></div>
+          <div class="field"><label for="email">Email *</label><input id="email" type="email" name="email" required></div>
           <div class="field"><label for="phone">Phone *</label><input id="phone" type="tel" name="Phone" required></div>
           <div class="field">
             <label for="biztype">Type of business *</label>
@@ -305,7 +319,7 @@
         </div>
         <div class="field"><label for="sig">Type your full name as your signature *</label><input id="sig" name="Typed Signature" required></div>
         <button class="submit" type="submit">Submit Letter of Intent</button>
-        <p class="form-note">Submissions go directly to Newaygo Bulk Water Company. We don't sell or share your information.<br>Prefer email? Reach us at <a href="mailto:presale@dreamwatercompany.com">presale@dreamwatercompany.com</a>.</p>
+        <p class="form-note">After you submit, our form service may ask you to confirm you're not a robot — that's the final step, and your LOI is sent once you complete it. You'll also get a confirmation email with a copy of your submission.<br>Submissions go directly to Newaygo Bulk Water Company. We don't sell or share your information.<br>Prefer email? Reach us at <a href="mailto:presale@dreamwatercompany.com">presale@dreamwatercompany.com</a>.</p>
       </form>
     </div>
     <!-- TODO-PHONE: add phone / direct email here if you want a talk-first option, e.g.:
